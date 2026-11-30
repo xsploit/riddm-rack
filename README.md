@@ -2,7 +2,7 @@
 
 A Windows VST3 effects rack by **SUBSECT** for riddim bass and sound design. Put it after your synth to shape the movement of a square-four, turn a sustained note into a wonk, or save an entire effects chain as a preset.
 
-![Riddm Rack 0.4.6 showing the Riddim Yonk 1 preset, distortion, chorus, phaser, envelopes, and an LFO](riddm-rack.png)
+![Riddm Rack showing the Riddim Yonk 1 preset, distortion, chorus, phaser, envelopes, and an LFO](riddm-rack.png)
 
 ## What’s inside
 
@@ -14,9 +14,9 @@ A Windows VST3 effects rack by **SUBSECT** for riddim bass and sound design. Put
 
 ## Install on Windows
 
-The **0.4.6 preview** requires a 64-bit VST3 host and the Microsoft Edge WebView2 Runtime. [Download WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section)
+The **0.4.7 preview** requires a 64-bit VST3 host and the Microsoft Edge WebView2 Runtime. [Download WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section)
 
-1. Open this repository’s **Releases** page and download `Riddm-Rack-0.4.6-Windows.zip`.
+1. Open [the 0.4.7 release](https://github.com/xsploit/riddm-rack/releases/tag/v0.4.7) and download `Riddm-Rack-0.4.7-Windows.zip`.
 2. Save your project and close your DAW. Extract the full ZIP and run `Install.cmd`. The installer places `Rhythm Rack.vst3` in `C:\Program Files\Common Files\VST3`.
 3. In FL Studio, open **Options → Manage plugins** and scan for installed plug-ins. Add **Riddm Rack** to an effect slot on the mixer track receiving your synth. [Image-Line plug-in installation guide](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/basics_externalplugins.htm)
 
@@ -26,7 +26,13 @@ The **0.4.6 preview** requires a 64-bit VST3 host and the Microsoft Edge WebView
 2. Drag an LFO onto filter frequency or another effect control. Edit the signed depth under the control. Right-click for route options or open **Matrix** to see the full routing.
 3. Use **Save** in the preset bar to keep the chain as a reusable `.vstpreset`. Save your DAW project to recall the rack in that project.
 
-The installer includes **36 factory effect presets**. To use the optional **SUBSECT Riddm Rack Presets** bank, extract its folder into `VST3 Presets\Riddm Rack\Riddm Rack` inside your Documents folder. Click the refresh button next to the preset picker. The bank contains 196 preset files, including the MMO series.
+### MIDI and audio modulation
+
+Drag a chip from **MIDI / AUX** onto a control to create a route. You can also click a chip to select it, then right-click a destination control and choose **Assign**. MIDI sources respond when your host sends notes or controller data. In FL Studio, match a **MIDI Out** channel's port to the Rack wrapper's **Input port**. **Note Latch** provides a held trigger for note-driven modulation when you are working with audio alone. [FL Studio MIDI Out setup](https://www.image-line.com/fl-studio-learning-content/fl-studio-online-manual/html/plugins/MIDI%20Out.htm)
+
+### Presets
+
+The installer includes **36 factory effect presets**. For the full **196-preset** bank, including the MMO series, download `SUBSECT-Riddm-Rack-Presets.zip` from the release and extract its folder into `VST3 Presets\Riddm Rack\Riddm Rack` inside your Documents folder. Click the refresh button next to the preset picker.
 
 ## Feedback
 
