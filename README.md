@@ -37,3 +37,7 @@ The installer includes **36 factory effect presets**. For the full **196-preset*
 ## Feedback
 
 For a bug report, include your Riddm Rack version, Windows version, DAW version, and the exact steps to reproduce it. For an audio issue, include the sample rate, buffer size, and which preset or inserts you used.
+
+## Build from source
+
+The CMake project, C++ source, WebView editor, resources, and host tests are in this repository. [Build and engineering notes](DEVELOPMENT.md)

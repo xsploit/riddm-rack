@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>Riddm Rack</title>
+  <link rel="stylesheet" href="editor.css">
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <h1>RIDDM<span>RACK</span></h1>
+      <span class="brand-badge">FX</span>
+    </div>
+    <nav class="page-tabs" aria-label="Rack view">
+      <button id="page-effects" aria-pressed="true"><span class="tab-led" aria-hidden="true"></span><span>FX</span></button>
+      <button id="page-matrix" aria-pressed="false"><span class="tab-led" aria-hidden="true"></span><span>MATRIX <span id="route-count"></span></span></button>
+    </nav>
+    <div class="status-strip" aria-label="Rack status">
+      <div class="preset-strip">
+        <label for="factory-preset">Preset</label>
+        <select id="factory-preset" aria-label="Rack presets" disabled>
+          <option value="-1">Presets</option>
+        </select>
+        <button id="factory-preset-back" type="button" aria-label="Previous preset" title="Previous preset" disabled>‹</button>
+        <button id="factory-preset-next" type="button" aria-label="Next preset" title="Next preset" disabled>›</button>
+        <button id="factory-preset-refresh" type="button" aria-label="Refresh presets" title="Refresh presets" disabled>↻</button>
+        <button id="factory-preset-save" type="button" aria-label="Save preset as" title="Save current settings as a preset" disabled>Save</button>
+      </div>
+      <div class="status-bottom">
+        <div id="route-status" class="route-status" role="status">Drag a source onto a control. Right-click the control for route options.</div>
+        <span id="chain-count" class="quiet"></span>
+      </div>
+    </div>
+    <div id="globals" class="toolbar-controls"></div>
+  </header>
+
+  <main id="surface" aria-label="Riddm Rack editor">
+    <section id="rack-page" class="rack-grid" aria-label="Effects">
+      <aside class="nav-pane" aria-label="Insert navigator">
+        <div class="bus-bar">
+          <span class="bus-tab">MAIN</span>
+          <button id="active-only" type="button" aria-pressed="false" title="Show only active effects">Active only</button>
+        </div>
+        <div class="insert-bar">
+          <button id="add-compressor" type="button" disabled>+ Compressor</button>
+          <span id="insert-status" role="status"></span>
+        </div>
+        <div id="nav-list" class="nav-list" aria-label="Signal chain overview"></div>
+      </aside>
+      <div class="chain-pane">
+        <div class="rack-rail rack-rail-left" aria-hidden="true"></div>
+        <div id="chain" class="chain" aria-label="Ordered effects"></div>
+        <div class="rack-rail rack-rail-right" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="matrix-page" class="matrix-pane" hidden aria-label="Modulation matrix">
+      <div class="bar matrix-bar">
+        <h2>MODULATION MATRIX</h2>
+        <span id="matrix-count" class="quiet"></span>
+        <button id="matrix-active" type="button" aria-pressed="false">Assigned only</button>
+        <div class="pager">
+          <button id="matrix-back" type="button" aria-label="Previous matrix page">‹</button>
+          <button id="matrix-next" type="button" aria-label="Next matrix page">›</button>
+        </div>
+      </div>
+      <div id="matrix" class="matrix-scroll"></div>
+    </section>
+
+    <section class="mod-deck" aria-label="Modulation sources">
+      <div class="deck-panel macros-panel" aria-label="Macros">
+        <div class="deck-header"><h2>MACROS</h2></div>
+        <div id="macro-grid" class="macro-grid"></div>
+      </div>
+
+      <div class="deck-panel env-panel" aria-label="Envelopes">
+        <div id="env-tabs" class="deck-tabs" role="tablist" aria-label="Envelopes"></div>
+        <div id="env-body" class="deck-body"></div>
+      </div>
+
+      <div class="deck-panel lfo-panel" aria-label="LFOs">
+        <div id="lfo-tabs" class="deck-tabs" role="tablist" aria-label="LFOs"></div>
+        <div id="lfo-body" class="deck-body"></div>
+      </div>
+
+      <div class="deck-panel perf-panel" aria-label="MIDI and audio sources">
+        <div class="deck-header"><h2>MIDI / AUX</h2></div>
+        <div id="perf-chips" class="perf-chips"></div>
+      </div>
+    </section>
+  </main>
+  <div id="route-menu" class="route-menu" popover="auto" role="group" aria-label="Modulation options"></div>
+  <noscript>The rack editor requires JavaScript.</noscript>
+</body>
+</html>
